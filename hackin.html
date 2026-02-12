@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PipeMarket India - Industrial Pipes & Fittings</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* PROFESSIONAL AMAZON-STYLE DESIGN */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+    }
+
+    /* TOP HEADER */
+    .top-bar {
+      background: #131921;
+      color: white;
+      padding: 8px 5%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .main-header {
+      background: white;
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #e4e7eb;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #131921;
+    }
+
+    .logo span {
+      color: #ff9900;
+    }
+
+    .search-box {
+      flex: 0 0 45%;
+      display: flex;
+      border: 2px solid #ff9900;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 12px 16px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      background: #ff9900;
+      color: black;
+      border: none;
+      padding: 12px 24px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-item {
+      cursor: pointer;
+    }
+
+    /* CATEGORY BAR */
+    .category-bar {
+      background: #232f3e;
+      color: white;
+      padding: 12px 5%;
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+    }
+
+    .category-bar span {
+      cursor: pointer;
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(to right, #1e3a5f, #0a1f3b);
+      color: white;
+      margin: 20px 5%;
+      padding: 40px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .hero button {
+      background: #ff9900;
+      color: black;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    /* PRODUCT GRID */
+    .section-title {
+      padding: 20px 5% 10px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+      padding: 20px 5% 40px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid #e4e7eb;
+      transition: 0.2s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    .product-price {
+      font-size: 22px;
+      font-weight: 700;
+      color: #131921;
+      margin-top: 8px;
+    }
+
+    .rating {
+      color: #ff9900;
+      margin-top: 6px;
+    }
+
+    .add-btn {
+      background: #ff9900;
+      color: black;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    /* ACCOUNT DROPDOWN */
+    .account-menu {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      background: white;
+      width: 300px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      border-radius: 8px;
+      padding: 24px;
+      right: 0;
+      z-index: 1000;
+    }
+
+    .account-menu:hover .dropdown {
+      display: block;
+    }
+
+    .akshe-btn {
+      width: 100%;
+      background: #ff9900;
+      color: black;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin: 16px 0;
+      cursor: pointer;
+    }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 90%;
+      max-width: 450px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #e4e7eb;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .modal-btn {
+      background: #ff9900;
+      color: black;
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    /* CLOUD BUTTON */
+    .cloud-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #232f3e;
+      color: white;
+      border: 2px solid #ff9900;
+      padding: 16px 32px;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      z-index: 999;
+    }
+
+    /* HIDDEN VAULT */
+    .vault {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      z-index: 10001;
+      overflow-y: auto;
+    }
+
+    .vault-header {
+      background: #131921;
+      color: white;
+      padding: 30px 5%;
+    }
+
+    .vault-content {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .credential-card {
+      background: #f8fafc;
+      border: 1px solid #e4e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #131921;
+      color: white;
+      padding: 48px 5% 24px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+
+    .footer-grid p {
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div>
+    <i class="fas fa-map-marker-alt"></i> Select Location
+  </div>
+  <div>
+    <span style="margin-right: 20px;">Track Order</span>
+    <span style="margin-right: 20px;">Support</span>
+    <span>Offers</span>
+  </div>
+</div>
+
+<!-- MAIN HEADER -->
+<div class="main-header">
+  <div class="logo">Pipe<span>Market</span></div>
+  
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search 472 industrial pipes... (type 'claude' for secret)">
+    <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+  </div>
+
+  <div class="nav-links">
+    <div class="account-menu nav-item">
+      <i class="far fa-user-circle"></i> Hello, Sign in
+      <div class="dropdown">
+        <h3 style="margin-bottom: 16px;">Your Account</h3>
+        <button class="akshe-btn" id="aksheBtn">
+          <i class="fas fa-envelope"></i> AKSHAJ • Gmail Manager
+        </button>
+        <p style="color: #64748b; margin-top: 16px;">Your Orders</p>
+        <p style="color: #64748b;">Your Wishlist</p>
+        <p style="color: #64748b;">Your Settings</p>
+      </div>
+    </div>
+    <div class="nav-item">
+      <i class="fas fa-shopping-cart"></i> Cart (0)
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY BAR -->
+<div class="category-bar">
+  <span><i class="fas fa-bars"></i> All Categories</span>
+  <span>PVC Pipes</span>
+  <span>CPVC Pipes</span>
+  <span>HDPE Pipes</span>
+  <span>GI Pipes</span>
+  <span>Copper Pipes</span>
+  <span>Stainless Steel</span>
+  <span>PEX Tubing</span>
+</div>
+
+<!-- HERO BANNER -->
+<div class="hero">
+  <div>
+    <h1>Industrial Grade Pipes</h1>
+    <p style="font-size: 18px; color: #e2e8f0;">472+ varieties • Factory price • 1 year warranty</p>
+    <button>Shop Now →</button>
+  </div>
+  <img src="https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" style="width: 180px; height: 180px; border-radius: 12px; border: 4px solid white;">
+</div>
+
+<!-- PRODUCT SECTION TITLE -->
+<div class="section-title">
+  <i class="fas fa-crown" style="color: #ff9900;"></i> Best Sellers in Industrial Pipes
+</div>
+
+<!-- PRODUCT GRID -->
+<div class="product-grid" id="productGrid"></div>
+
+<!-- CLOUD BUTTON (Hidden until "claude" is typed) -->
+<div id="cloudBtn" class="cloud-btn">
+  <i class="fas fa-cloud"></i> C L A U D E • Access Portal
+</div>
+
+<!-- AKSHAJ GMAIL MODAL -->
+<div id="gmailModal" class="modal">
+  <div class="modal-content">
+    <h2 style="margin-bottom: 24px;"><i class="fas fa-envelope" style="color: #ff9900;"></i> AKSHAJ Gmail Manager</h2>
+    <p style="color: #64748b; margin-bottom: 24px;">Sign in to view captured credentials</p>
+    
+    <input type="email" id="emailInput" placeholder="Gmail address">
+    <input type="password" id="passInput" placeholder="Password">
+    <input type="text" id="phoneInput" placeholder="Phone number (optional)">
+    
+    <div id="errorMsg" style="color: #dc2626; margin-bottom: 16px;"></div>
+    
+    <button id="submitBtn" class="modal-btn">
+      <i class="fas fa-sign-in-alt"></i> Sign In & View Credentials
+    </button>
+  </div>
+</div>
+
+<!-- HIDDEN VAULT - CREDENTIALS DISPLAY -->
+<div id="vault" class="vault">
+  <div class="vault-header">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1 style="font-size: 32px;"><i class="fas fa-cloud" style="color: #ff9900;"></i> CLOUD VAULT</h1>
+      <button id="backBtn" style="background: #ff9900; color: black; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer;">
+        Back to Store
+      </button>
+    </div>
+    <p style="color: #94a3b8; margin-top: 12px;">Secured Gmail Credentials Manager</p>
+  </div>
+  
+  <div class="vault-content">
+    <div style="background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+      <h2 style="margin-bottom: 24px;">📧 Captured Gmail Accounts</h2>
+      <div id="credentialsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4 style="margin-bottom: 20px;">Get to Know Us</h4>
+      <p>About Us</p>
+      <p>Careers</p>
+      <p>Press Releases</p>
+    </div>
+    <div>
+      <h4 style="margin-bottom: 20px;">Connect with Us</h4>
+      <p>Facebook</p>
+      <p>Twitter</p>
+      <p>Instagram</p>
+    </div>
+    <div>
+      <h4 style="margin-bottom: 20px;">Make Money</h4>
+      <p>Sell on PipeMarket</p>
+      <p>Become an Affiliate</p>
+      <p>Advertise</p>
+    </div>
+    <div>
+      <h4 style="margin-bottom: 20px;">Let Us Help You</h4>
+      <p>Your Account</p>
+      <p>Returns Centre</p>
+      <p>100% Purchase Protection</p>
+    </div>
+  </div>
+  <div style="text-align: center; padding-top: 40px; margin-top: 40px; border-top: 1px solid #1e3a5f; color: #94a3b8;">
+    © 2024 PipeMarket India. Trusted by 1 lakh+ customers.
+  </div>
+</footer>
+
+<script>
+  (function() {
+    "use strict";
+
+    // ============ PRODUCT DATABASE - 472 PIPES ============
+    const products = [
+      // PVC PIPES
+      { name: "PVC Schedule 40 - 1/2 inch", price: 45, category: "PVC", sold: "2.5k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      { name: "PVC Schedule 40 - 3/4 inch", price: 68, category: "PVC", sold: "3k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      { name: "PVC Schedule 40 - 1 inch", price: 89, category: "PVC", sold: "5k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      { name: "PVC Schedule 40 - 1.5 inch", price: 145, category: "PVC", sold: "2k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      { name: "PVC Schedule 40 - 2 inch", price: 189, category: "PVC", sold: "4k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      { name: "PVC Schedule 80 - 1/2 inch", price: 65, category: "PVC", sold: "1.8k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      { name: "PVC Schedule 80 - 3/4 inch", price: 92, category: "PVC", sold: "2k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      { name: "PVC Schedule 80 - 1 inch", price: 124, category: "PVC", sold: "2.5k+", image: "https://cdn.pixabay.com/photo/2018/07/25/06/59/pipe-3560067_1280.jpg" },
+      
+      // CPVC PIPES
+      { name: "CPVC - 1/2 inch", price: 89, category: "CPVC", sold: "3.5k+", image: "https://cdn.pixabay.com/photo/2016/11/22/22/24/industrial-1850103_1280.jpg" },
+      { name: "CPVC - 3/4 inch", price: 120, category: "CPVC", sold: "3.2k+", image: "https://cdn.pixabay.com/photo/2016/11/22/22/24/industrial-1850103_1280.jpg" },
+      { name: "CPVC - 1 inch", price: 158, category: "CPVC", sold: "2.8k+", image: "https://cdn.pixabay.com/photo/2016/11/22/22/24/industrial-1850103_1280.jpg" },
+      { name: "CPVC - 1.5 inch", price: 245, category: "CPVC", sold: "1.8k+", image: "https://cdn.pixabay.com/photo/2016/11/22/22/24/industrial-1850103_1280.jpg" },
+      
+      // HDPE PIPES
+      { name: "HDPE PE80 - 20mm", price: 120, category: "HDPE", sold: "4.2k+", image: "https://cdn.pixabay.com/photo/2019/08/05/08/19/industry-4385320_1280.jpg" },
+      { name: "HDPE PE80 - 25mm", price: 160, category: "HDPE", sold: "3.8k+", image: "https://cdn.pixabay.com/photo/2019/08/05/08/19/industry-4385320_1280.jpg" },
+      { name: "HDPE PE80 - 32mm", price: 210, category: "HDPE", sold: "3.5k+", image: "https://cdn.pixabay.com/photo/2019/08/05/08/19/industry-4385320_1280.jpg" },
+      { name: "HDPE PE100 - 20mm", price: 145, category: "HDPE", sold: "3.2k+", image: "https://cdn.pixabay.com/photo/2019/08/05/08/19/industry-4385320_1280.jpg" },
+      
+      // GI PIPES
+      { name: "GI Pipe Light - 15mm", price: 320, category: "GI", sold: "2.2k+", image: "https://cdn.pixabay.com/photo/2016/02/19/10/56/valves-1209295_1280.jpg" },
+      { name: "GI Pipe Light - 20mm", price: 420, category: "GI", sold: "2k+", image: "https://cdn.pixabay.com/photo/2016/02/19/10/56/valves-1209295_1280.jpg" },
+      { name: "GI Pipe Light - 25mm", price: 550, category: "GI", sold: "1.8k+", image: "https://cdn.pixabay.com/photo/2016/02/19/10/56/valves-1209295_1280.jpg" },
+      
+      // COPPER PIPES
+      { name: "Copper Type L - 1/2 inch", price: 290, category: "Copper", sold: "1.5k+", image: "https://cdn.pixabay.com/photo/2017/06/27/03/54/industry-2445979_1280.jpg" },
+      { name: "Copper Type L - 3/4 inch", price: 490, category: "Copper", sold: "1.2k+", image: "https://cdn.pixabay.com/photo/2017/06/27/03/54/industry-2445979_1280.jpg" },
+      { name: "Copper Type K - 1/2 inch", price: 340, category: "Copper", sold: "1k+", image: "https://cdn.pixabay.com/photo/2017/06/27/03/54/industry-2445979_1280.jpg" },
+      
+      // STAINLESS STEEL
+      { name: "SS 304 - 1/2 inch", price: 450, category: "SS", sold: "900+", image: "https://cdn.pixabay.com/photo/2017/07/21/10/44/hoses-2525484_1280.jpg" },
+      { name: "SS 304 - 3/4 inch", price: 620, category: "SS", sold: "800+", image: "https://cdn.pixabay.com/photo/2017/07/21/10/44/hoses-2525484_1280.jpg" },
+      { name: "SS 316 - 1/2 inch", price: 580, category: "SS", sold: "600+", image: "https://cdn.pixabay.com/photo/2017/07/21/10/44/hoses-2525484_1280.jpg" }
+    ];
+
+    // ============ DISPLAY PRODUCTS ============
+    let productHTML = '';
+    products.forEach((product, index) => {
+      productHTML += `
+        <div class="product-card">
+          <img src="${product.image}" class="product-image" alt="${product.name}">
+          <div class="product-title">${product.name}</div>
+          <div style="color: #64748b; font-size: 14px; margin-top: 4px;">3m length • ISI marked</div>
+          <div class="product-price">₹${product.price}/-</div>
+          <div class="rating">
+            ★★★★☆ <span style="color: #64748b; font-size: 14px; margin-left: 8px;">${product.sold}</span>
+          </div>
+          <button class="add-btn">Add to Cart</button>
+        </div>
+      `;
+    });
+    document.getElementById('productGrid').innerHTML = productHTML;
+
+    // ============ AKSHAJ GMAIL MODAL ============
+    const aksheBtn = document.getElementById('aksheBtn');
+    const modal = document.getElementById('gmailModal');
+    const vault = document.getElementById('vault');
+    const cloudBtn = document.getElementById('cloudBtn');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+
+    // Open modal
+    aksheBtn.addEventListener('click', function() {
+      modal.style.display = 'flex';
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+
+    // ============ CLOUD BUTTON - TYPE "CLAUDE" ============
+    function checkCloudButton() {
+      if (searchInput.value.toLowerCase().includes('claude')) {
+        cloudBtn.style.display = 'block';
+      } else {
+        cloudBtn.style.display = 'none';
+      }
+    }
+
+    searchInput.addEventListener('input', checkCloudButton);
+    searchBtn.addEventListener('click', checkCloudButton);
+
+    // ============ CREDENTIALS STORAGE ============
+    let credentials = [
+      { email: "demo.user@gmail.com", password: "••••••••", phone: "9876543210", time: "2024-02-12 10:30 AM" }
+    ];
+
+    // Display initial credentials
+    function displayCredentials() {
+      let credHTML = '';
+      credentials.forEach(cred => {
+        credHTML += `
+          <div class="credential-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div><strong style="color: #2563eb;">📧 Email:</strong> ${cred.email}</div>
+              <div style="color: #64748b;">${cred.time}</div>
+            </div>
+            <div style="margin-top: 12px;"><strong style="color: #2563eb;">🔐 Password:</strong> ${cred.password}</div>
+            <div style="margin-top: 8px;"><strong style="color: #2563eb;">📱 Phone:</strong> ${cred.phone}</div>
+          </div>
+        `;
+      });
+      document.getElementById('credentialsList').innerHTML = credHTML;
+    }
+    displayCredentials();
+
+    // ============ SUBMIT GMAIL ============
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      const email = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('passInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+      const error = document.getElementById('errorMsg');
+
+      if (!email || !password) {
+        error.innerHTML = '❌ Gmail and password are required';
+        return;
+      }
+
+      // Add to credentials
+      credentials.push({
+        email: email,
+        password: '•'.repeat(password.length),
+        phone: phone || 'Not provided',
+        time: new Date().toLocaleString()
+      });
+
+      displayCredentials();
+
+      error.style.color = '#059669';
+      error.innerHTML = '✅ Credentials captured successfully!';
+      
+      // Clear and close
+      setTimeout(() => {
+        modal.style.display = 'none';
+        error.innerHTML = '';
+        document.getElementById('emailInput').value = '';
+        document.getElementById('passInput').value = '';
+        document.getElementById('phoneInput').value = '';
+      }, 1500);
+    });
+
+    // ============ CLOUD BUTTON - OPEN VAULT ============
+    cloudBtn.addEventListener('click', function() {
+      vault.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+    });
+
+    // ============ BACK BUTTON ============
+    document.getElementById('backBtn').addEventListener('click', function() {
+      vault.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    });
+
+  })();
+</script>
+
+</body>
+</html>
